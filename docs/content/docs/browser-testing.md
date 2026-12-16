@@ -75,17 +75,14 @@ steps:
   - step: In my browser, I load "/"
 ```
 
-You can load any URL, including external sites:
+Pass a path such as `/` or `/about/`. In Toolproof 0.20.0, the step appends
+that path to the address of the local server created by `I serve the directory`.
 
-```yml
-steps:
-  - step: In my browser, I load "https://example.com"
-  - step: In my browser, I load "/about"
-  - step: In my browser, I load "http://localhost:3000/api/status"
-```
-
-When loading a non-fully-qualified URL, such as `/about`, Toolproof will load
-this page relative to the local site it is hosting from the `I serve the directory` step.
+In Chrome mode, each `I load` step opens a fresh browser context. Cookies and
+local storage set by one step stay available to later steps in the same
+loaded page. A second `I load` starts with fresh browser storage, even for
+the same path. For a manual first-visit check against a deployed copy of
+your site, open it in a clean profile or [a separate Chrome desktop](https://cloudbrowser.tv/browser-in-browser).
 
 ### Interacting with Elements
 
